@@ -1,0 +1,11 @@
+# Optionals
+jinja2
+
+# Testing
+autoflake
+black
+codecov
+isort
+mypy
+pytest
+pytest-cov
