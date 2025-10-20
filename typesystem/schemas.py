@@ -105,11 +105,12 @@ class Schema(Mapping, metaclass=SchemaMetaclass):
         return True
 
     def __getitem__(self, key: typing.Any) -> typing.Any:
-        if key not in self.fields or not hasattr(self, key):
+        """TODO: Implement this function"""
+        if key not in self.fields:
             raise KeyError(key)
-        field = self.fields[key]
-        value = getattr(self, key)
-        return field.serialize(value)
+        if not hasattr(self, key):
+            raise KeyError(key)
+        return getattr(self, key)
 
     def __iter__(self) -> typing.Iterator[str]:
         for key in self.fields:
