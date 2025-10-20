@@ -116,9 +116,6 @@ class Schema(Mapping, metaclass=SchemaMetaclass):
             if hasattr(self, key):
                 yield key
 
-    def __len__(self) -> int:
-        return len([key for key in self.fields if hasattr(self, key)])
-
     def __repr__(self) -> str:
         class_name = self.__class__.__name__
         arguments = {
