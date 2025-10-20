@@ -593,7 +593,7 @@ class Object(Field):
 
 class Text(String):
     def __init__(self, **kwargs: typing.Any) -> None:
-        super().__init__(format="text", **kwargs)
+        super().__init__(**kwargs)
 
 
 class Date(String):
