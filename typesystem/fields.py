@@ -198,57 +198,6 @@ class NumericType(Field):
         self.multiple_of = multiple_of
         self.precision = precision
 
-    def validate_value(
-        self, value: typing.Any, *, strict: bool = False
-    ) -> typing.Union[typing.Any, ValidationError]:
-        if value is None and self.allow_null:
-            return None
-        elif value is None:
-            return self.error("null")
-        elif isinstance(value, bool):
-            return self.error("type")
-        elif (
-            self.numeric_type is int
-            and isinstance(value, float)
-            and not value.is_integer()
-        ):
-            return self.error("integer")
-        elif not isinstance(value, (int, float)) and strict:
-            return self.error("type")
-        elif isinstance(value, float) and not isfinite(value):
-            return self.error("finite")
-
-        try:
-            value = self.numeric_type(value)
-        except (TypeError, ValueError):
-            return self.error("type")
-
-        if self.precision is not None:
-            quantize_val = decimal.Decimal(self.precision)
-            decimal_val = decimal.Decimal(value)
-            decimal_val = decimal_val.quantize(
-                quantize_val, rounding=decimal.ROUND_HALF_UP
-            )
-            value = self.numeric_type(decimal_val)
-
-        if self.minimum is not None and value < self.minimum:
-            return self.error("minimum")
-
-        if self.exclusive_minimum is not None and value <= self.exclusive_minimum:
-            return self.error("exclusive_minimum")
-
-        if self.maximum is not None and value > self.maximum:
-            return self.error("maximum")
-
-        if self.exclusive_maximum is not None and value >= self.exclusive_maximum:
-            return self.error("exclusive_maximum")
-
-        if self.multiple_of is not None:
-            if value % self.multiple_of:
-                return self.error("multiple_of")
-
-        return value
-
 
 class Integer(NumericType):
     numeric_type = int
