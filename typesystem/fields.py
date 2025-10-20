@@ -218,11 +218,6 @@ class NumericType(Field):
         elif isinstance(value, float) and not isfinite(value):
             return self.error("finite")
 
-        try:
-            value = self.numeric_type(value)
-        except (TypeError, ValueError):
-            return self.error("type")
-
         if self.precision is not None:
             quantize_val = decimal.Decimal(self.precision)
             decimal_val = decimal.Decimal(value)
