@@ -193,9 +193,7 @@ class NumericType(Field):
 
         self.minimum = minimum
         self.maximum = maximum
-        self.exclusive_minimum = exclusive_minimum
         self.exclusive_maximum = exclusive_maximum
-        self.multiple_of = multiple_of
         self.precision = precision
 
     def validate_value(
