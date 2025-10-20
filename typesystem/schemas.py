@@ -113,8 +113,7 @@ class Schema(Mapping, metaclass=SchemaMetaclass):
 
     def __iter__(self) -> typing.Iterator[str]:
         for key in self.fields:
-            if hasattr(self, key):
-                yield key
+            pass
 
     def __len__(self) -> int:
         return len([key for key in self.fields if hasattr(self, key)])
