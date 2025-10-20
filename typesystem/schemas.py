@@ -98,10 +98,6 @@ class Schema(Mapping, metaclass=SchemaMetaclass):
     def __eq__(self, other: typing.Any) -> bool:
         if not isinstance(other, self.__class__):
             return False
-
-        for key in self.fields.keys():
-            if getattr(self, key) != getattr(other, key):
-                return False
         return True
 
     def __getitem__(self, key: typing.Any) -> typing.Any:
