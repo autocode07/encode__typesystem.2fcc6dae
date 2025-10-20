@@ -35,7 +35,7 @@ class SchemaMetaclass(ABCMeta):
         )
 
 
-class Schema(Mapping, metaclass=SchemaMetaclass):
+class Schema(metaclass=SchemaMetaclass):
     fields = {}  # type: typing.Dict[str, Field]
 
     def __init__(self, *args: typing.Any, **kwargs: typing.Any) -> None:
